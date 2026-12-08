@@ -1,3 +1,8 @@
+//STEP 3
+//Declare players score variables in the global scope
+
+let computerScore = 0;
+let humanScore = 0
 
 //STEP 1
 //Write a logic to get the computer choice
