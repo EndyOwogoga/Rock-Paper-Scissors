@@ -19,7 +19,7 @@ function getComputerChoice(){
         return "scissors"
     }
 }
-console.log(getComputerChoice());
+// console.log(getComputerChoice());
 
 
 //STEP 2
@@ -31,6 +31,38 @@ function getHumanChoice(){
     const humanChoice = prompt("Enter rock, paper, or scissors");
     return humanChoice.trim().toLowerCase();
 }
+// console.log(getHumanChoice());
 
-console.log(getHumanChoice());
 
+//STEP 4
+//Write the logic to play a single round
+//Write a function that takes the both the human and computer player choices as arguments
+//Increment the round winner's score and logs a winner announcement
+
+function playRound(humanChoice, computerChoice){
+     humanChoice = humanChoice.trim().toLowerCase();
+
+     console.log("C:", computerChoice);
+     console.log("H:", humanChoice);
+
+    if(humanChoice === computerChoice){
+        console.log("Tie! Please play again");
+
+    }else if(
+        (computerChoice === "rock" && humanChoice === "paper") ||
+        (computerChoice === "paper" && humanChoice === "scissors") ||
+        (computerChoice === "scissors" && humanChoice === "rock")
+    ){
+        humanScore += 1;
+        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+
+    }else {
+        computerScore += 1;
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+    }
+    
+}
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
