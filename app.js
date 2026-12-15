@@ -66,3 +66,36 @@ const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 playRound(humanSelection, computerSelection);
+
+
+//STEP 5
+//Write the logic to play the entire game
+//Write a function that calls playRound to play 5 rounds
+//Keep track of scores and declare a winner at the end of the game
+
+function playGame() {
+    humanScore = 0;
+    computerScore = 0;
+
+    for(let round = 1; round <= 5; round++){
+        console.log(`------Round ${round}------`);
+
+        const humanSelection = getComputerChoice();
+        const computerSelection = getHumanChoice();
+
+        playRound(humanSelection, computerSelection);
+    }
+
+    console.log("------Final Result------");
+
+    if(humanScore > computerScore) {
+        console.log(`You win the game! (${humanScore} to ${computerScore})`);
+
+    }else if(computerScore > humanScore) {
+        console.log(`Computer wins the game! (${computerScore} to ${humanScore})`);
+
+    }else {
+        console.log(`It's a tie overall! (${humanScore} to ${computerScore})`);
+    }
+}
+playGame();
