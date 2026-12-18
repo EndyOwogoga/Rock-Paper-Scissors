@@ -29,6 +29,10 @@ function getComputerChoice(){
 
 function getHumanChoice(){  
     const humanChoice = prompt("Enter rock, paper, or scissors");
+
+    if(humanChoice === null){
+        return "";
+    }
     return humanChoice.trim().toLowerCase();
 }
 // console.log(getHumanChoice());
@@ -80,8 +84,19 @@ function playGame() {
     for(let round = 1; round <= 5; round++){
         console.log(`------Round ${round}------`);
 
-        const humanSelection = getComputerChoice();
-        const computerSelection = getHumanChoice();
+
+        if(humanSelection === null){
+            console.log("Game cancelled");
+            return;
+        }
+        
+        if(humanSelection === ""){
+            console.log("No choice entered. Game stopped.");
+            return;
+        }
+
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
 
         playRound(humanSelection, computerSelection);
     }
